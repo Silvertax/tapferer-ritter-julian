@@ -31,15 +31,15 @@ html.js img.fade{opacity:0;transition:opacity .6s ease}html.js img.fade.in{opaci
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:430 21px/1 var(--display);letter-spacing:-.01em;margin-right:auto}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font:430 21px/1 var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
 .brand svg{width:26px;height:31px;flex:none}
-.nav{display:flex;gap:2px;align-items:center;font:450 15px/1 var(--sans)}
-.nav>a,.nav summary{color:var(--ink);text-decoration:none;padding:12px 13px;cursor:pointer;list-style:none;display:block;position:relative;opacity:.86}
+.nav{display:flex;gap:6px;align-items:center;font:450 15px/1 var(--sans)}
+.nav>a,.nav summary{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;white-space:nowrap;opacity:.82;border-radius:999px;transition:background .2s,opacity .2s}
 .nav summary::-webkit-details-marker{display:none}
-.nav summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
-.nav>a:hover,.nav summary:hover{opacity:1}
-.nav>a[aria-current=page]{opacity:1}
-.nav>a[aria-current=page]::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--red);border-radius:2px}
+.nav summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7}
+.nav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.nav>a:hover,.nav summary:hover,.nav details[open]>summary{opacity:1;background:var(--wash)}
+.nav>a[aria-current=page],.nav details.on>summary{opacity:1;background:var(--wash);color:var(--ink)}
 .nav details{position:relative}
 .nav .drop{position:absolute;right:0;top:calc(100% + 10px);background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:10px;min-width:300px;box-shadow:0 24px 60px -20px rgba(60,40,25,.3)}
 .nav .drop a{display:block;color:var(--ink);text-decoration:none;padding:11px 14px;border-radius:9px;font:400 17px/1.3 var(--serif)}
@@ -51,8 +51,8 @@ html.js img.fade{opacity:0;transition:opacity .6s ease}html.js img.fade.in{opaci
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:stretch;padding:10px 16px 20px;border-bottom:1px solid var(--rule);max-height:calc(100vh - 68px);overflow:auto;box-shadow:0 30px 50px -30px rgba(0,0,0,.4)}
   .home .nav{background:var(--sand)}
   .top.open .nav{display:flex}
-  .nav>a,.nav summary{padding:15px 4px;font-size:17px;border-bottom:1px solid var(--rule)}
-  .nav>a[aria-current=page]::after{display:none}
+  .nav>a,.nav summary{height:auto;padding:15px 6px;font-size:17px;border-bottom:1px solid var(--rule);border-radius:0;justify-content:space-between;background:none!important}
+  .nav>a[aria-current=page],.nav details.on>summary{color:var(--red)}
   .nav .drop{position:static;border:0;box-shadow:none;padding:4px 0 10px 10px;min-width:0;background:transparent}
 }
 
